@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightPath Tuitions – Class 6 to 12</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-dark: #0a2240; --blue-mid: #1a4b8c; --blue-bright: #2d7dd2;
+    --blue-light: #e8f2fd; --accent: #f5a623; --white: #ffffff;
+    --gray: #f7f9fc; --text: #1a1a2e; --muted: #6b7a99;
+    --green: #1a9e6e; --green-light: #e6f7f1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  nav { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 16px 48px; background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--blue-dark); cursor: pointer; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--blue-mid); }
+  .nav-cta { background: var(--blue-mid) !important; color: white !important; padding: 9px 22px !important; border-radius: 6px; font-weight: 500 !important; }
+  .nav-feedback { border: 1px solid var(--blue-mid); color: var(--blue-mid) !important; padding: 8px 18px !important; border-radius: 6px; font-weight: 500 !important; }
+
+  .hero { min-height: 88vh; background: linear-gradient(135deg, var(--blue-dark) 0%, #1a3a6c 60%, #0d2b5a 100%); display: flex; align-items: center; padding: 80px 48px; position: relative; overflow: hidden; }
+  .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,rgba(45,125,210,0.25) 0%,transparent 70%); }
+  .hero::after { content:''; position:absolute; bottom:-60px; left:30%; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(245,166,35,0.12) 0%,transparent 70%); }
+  .hero-content { max-width: 620px; position: relative; z-index: 1; }
+  .hero-badge { display:inline-block; background:rgba(245,166,35,0.15); color:var(--accent); border:1px solid rgba(245,166,35,0.35); font-size:12px; font-weight:500; letter-spacing:1px; padding:6px 16px; border-radius:20px; margin-bottom:24px; text-transform:uppercase; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(34px,5vw,56px); font-weight:700; color:white; line-height:1.15; margin-bottom:20px; }
+  .hero h1 em { color:var(--accent); font-style:normal; }
+  .hero p { font-size:17px; font-weight:300; color:rgba(255,255,255,0.75); line-height:1.75; margin-bottom:36px; max-width:480px; }
+  .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-accent { background:var(--accent); color:var(--blue-dark); padding:13px 28px; border-radius:8px; font-weight:500; font-size:15px; cursor:pointer; border:none; transition:transform 0.2s,box-shadow 0.2s; }
+  .btn-accent:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(245,166,35,0.35); }
+  .btn-outline { border:1px solid rgba(255,255,255,0.35); color:white; padding:13px 28px; border-radius:8px; font-size:15px; cursor:pointer; background:transparent; transition:border-color 0.2s,background 0.2s; }
+  .btn-outline:hover { border-color:white; background:rgba(255,255,255,0.08); }
+  .hero-stats { display:flex; gap:36px; margin-top:48px; padding-top:36px; border-top:1px solid rgba(255,255,255,0.12); flex-wrap:wrap; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:28px; color:white; font-weight:700; }
+  .stat-label { font-size:12px; color:rgba(255,255,255,0.5); margin-top:2px; }
+
+  section { padding: 80px 48px; }
+  .section-label { font-size:12px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--blue-bright); margin-bottom:10px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(26px,3vw,36px); color:var(--blue-dark); margin-bottom:12px; }
+  .section-sub { font-size:15px; color:var(--muted); max-width:560px; line-height:1.7; margin-bottom:48px; }
+
+  .mentorship-banner { background:linear-gradient(135deg,#1a9e6e 0%,#0f6e56 100%); padding:56px 48px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .mentorship-banner .tag { display:inline-block; background:rgba(255,255,255,0.2); color:white; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:5px 14px; border-radius:20px; margin-bottom:14px; }
+  .mentorship-banner h2 { font-family:'Playfair Display',serif; font-size:28px; color:white; margin-bottom:10px; }
+  .mentorship-banner p { font-size:15px; color:rgba(255,255,255,0.8); line-height:1.7; max-width:540px; }
+  .mentorship-points { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .m-point { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:white; font-size:13px; padding:7px 16px; border-radius:20px; }
+  .btn-white { background:white; color:var(--green); padding:13px 28px; border-radius:8px; font-weight:500; font-size:15px; cursor:pointer; border:none; white-space:nowrap; transition:box-shadow 0.2s; }
+  .btn-white:hover { box-shadow:0 6px 20px rgba(0,0,0,0.15); }
+
+  .class-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; }
+  .class-tab { padding:8px 18px; border-radius:20px; font-size:13px; font-weight:500; cursor:pointer; border:1px solid var(--blue-light); color:var(--muted); background:white; transition:all 0.2s; }
+  .class-tab.active,.class-tab:hover { background:var(--blue-mid); color:white; border-color:var(--blue-mid); }
+  .subjects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:18px; }
+  .subject-card { background:var(--gray); border:1px solid rgba(0,0,0,0.06); border-radius:14px; padding:26px 20px; transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s; }
+  .subject-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(26,75,140,0.12); border-color:var(--blue-bright); }
+  .subject-icon { font-size:28px; margin-bottom:12px; }
+  .subject-card h3 { font-size:15px; font-weight:500; margin-bottom:5px; }
+  .subject-card p { font-size:12px; color:var(--muted); line-height:1.6; }
+  .subject-tag { display:inline-block; margin-top:10px; font-size:11px; font-weight:500; background:var(--blue-light); color:var(--blue-mid); padding:3px 10px; border-radius:12px; }
+
+  .doubt-section { background:var(--gray); }
+  .doubt-box { background:white; border:1.5px solid var(--blue-bright); border-radius:16px; overflow:hidden; max-width:860px; margin:0 auto; box-shadow:0 8px 32px rgba(26,75,140,0.1); }
+  .doubt-header { background:var(--blue-mid); padding:22px 32px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .doubt-header h3 { color:white; font-size:18px; font-weight:500; }
+  .doubt-header p { color:rgba(255,255,255,0.7); font-size:13px; margin-top:2px; }
+  .doubt-badge { background:var(--accent); color:var(--blue-dark); font-size:11px; font-weight:500; padding:5px 14px; border-radius:12px; white-space:nowrap; }
+  .doubt-body { padding:32px; }
+  .doubt-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+  .doubt-field label { display:block; font-size:12px; font-weight:500; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
+  .doubt-field select,.doubt-field input,.doubt-field textarea { width:100%; padding:11px 14px; border:1px solid rgba(0,0,0,0.12); border-radius:8px; font-size:14px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--gray); transition:border-color 0.2s; outline:none; }
+  .doubt-field select:focus,.doubt-field input:focus,.doubt-field textarea:focus { border-color:var(--blue-bright); background:white; }
+  .doubt-field textarea { resize:vertical; min-height:90px; }
+  .doubt-full { grid-column:1/-1; }
+  .doubt-info { background:var(--green-light); border:1px solid rgba(26,158,110,0.25); border-radius:10px; padding:14px 18px; display:flex; gap:12px; align-items:flex-start; margin-bottom:20px; }
+  .doubt-info p { font-size:13px; color:#0f6e56; line-height:1.6; }
+  .doubt-info strong { color:#085041; }
+  .btn-submit { background:var(--blue-mid); color:white; padding:13px 32px; border-radius:8px; font-size:15px; font-weight:500; border:none; cursor:pointer; width:100%; transition:background 0.2s; }
+  .btn-submit:hover { background:var(--blue-dark); }
+  .success-msg { display:none; background:var(--green-light); border:1px solid rgba(26,158,110,0.3); border-radius:10px; padding:18px; text-align:center; font-size:15px; color:var(--green); font-weight:500; margin-top:16px; }
+
+  .why { background:var(--blue-dark); }
+  .why .section-label { color:var(--accent); }
+  .why .section-title { color:white; }
+  .why .section-sub { color:rgba(255,255,255,0.55); }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  .feature-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:28px 24px; transition:background 0.2s; }
+  .feature-card:hover { background:rgba(255,255,255,0.09); }
+  .feature-num { font-family:'Playfair Display',serif; font-size:36px; color:var(--accent); opacity:0.35; font-weight:700; margin-bottom:12px; }
+  .feature-card h3 { font-size:16px; font-weight:500; color:white; margin-bottom:8px; }
+  .feature-card p { font-size:13px; color:rgba(255,255,255,0.5); line-height:1.7; }
+
+  .timings { background:var(--gray); }
+  .timings-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:white; border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06); font-size:14px; }
+  thead tr { background:var(--blue-mid); }
+  thead th { padding:15px 20px; text-align:left; color:white; font-weight:500; }
+  tbody tr { border-bottom:1px solid rgba(0,0,0,0.05); transition:background 0.15s; }
+  tbody tr:hover { background:var(--blue-light); }
+  tbody td { padding:14px 20px; color:var(--text); }
+  .pill { display:inline-block; font-size:11px; font-weight:500; padding:3px 10px; border-radius:12px; background:var(--blue-light); color:var(--blue-mid); }
+  .pill-board { background:#fff3dc; color:#a0600a; }
+  .pill-mentor { background:var(--green-light); color:var(--green); }
+
+  .contact { background:linear-gradient(135deg,#1a4b8c 0%,var(--blue-dark) 100%); text-align:center; }
+  .contact .section-label { color:var(--accent); }
+  .contact .section-title { color:white; margin-bottom:12px; }
+  .contact .section-sub { color:rgba(255,255,255,0.6); margin:0 auto 48px; }
+  .contact-cards { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+  .contact-card { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:24px 20px; min-width:160px; text-align:center; transition:background 0.2s; }
+  .contact-card:hover { background:rgba(255,255,255,0.13); }
+  .contact-card .icon { font-size:22px; margin-bottom:10px; }
+  .contact-card .label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,0.45); margin-bottom:6px; }
+  .contact-card .value { font-size:13px; font-weight:500; color:white; word-break:break-all; }
+
+  /* FEEDBACK PAGE */
+  .feedback-hero { background:linear-gradient(135deg,var(--blue-dark),#1a3a6c); padding:64px 48px 52px; text-align:center; }
+  .feedback-hero h1 { font-family:'Playfair Display',serif; font-size:38px; color:white; margin-bottom:10px; }
+  .feedback-hero p { font-size:16px; color:rgba(255,255,255,0.65); max-width:480px; margin:0 auto; }
+  .feedback-stats { display:flex; justify-content:center; gap:48px; margin-top:36px; flex-wrap:wrap; }
+  .fs-num { font-family:'Playfair Display',serif; font-size:32px; color:var(--accent); font-weight:700; }
+  .fs-label { font-size:12px; color:rgba(255,255,255,0.5); margin-top:3px; }
+
+  .reviews-section { padding:64px 48px; background:var(--gray); }
+  .stars { color:var(--accent); font-size:15px; margin-bottom:10px; }
+  .reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin-bottom:56px; }
+  .review-card { background:white; border:1px solid rgba(0,0,0,0.07); border-radius:14px; padding:24px; transition:box-shadow 0.2s; }
+  .review-card:hover { box-shadow:0 8px 24px rgba(0,0,0,0.08); }
+  .reviewer { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .avatar { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex-shrink:0; }
+  .av1{background:#dbeafe;color:#1e40af;} .av2{background:#dcfce7;color:#166534;} .av3{background:#fef3c7;color:#92400e;} .av4{background:#fce7f3;color:#9d174d;} .av5{background:#ede9fe;color:#5b21b6;} .av6{background:#ffedd5;color:#c2410c;}
+  .reviewer-info h4 { font-size:14px; font-weight:500; }
+  .reviewer-info p { font-size:12px; color:var(--muted); margin-top:1px; }
+  .review-text { font-size:14px; color:#3a3a5c; line-height:1.7; }
+  .review-tag { display:inline-block; margin-top:12px; font-size:11px; font-weight:500; padding:3px 10px; border-radius:12px; }
+  .tag-math{background:#dbeafe;color:#1e40af;} .tag-science{background:#dcfce7;color:#166534;} .tag-mentor{background:var(--green-light);color:var(--green);} .tag-doubt{background:#fef3c7;color:#92400e;} .tag-english{background:#ede9fe;color:#5b21b6;} .tag-overall{background:#fce7f3;color:#9d174d;}
+
+  .write-review-section { padding:64px 48px; background:white; }
+  .review-form-wrap { max-width:680px; margin:0 auto; background:var(--gray); border-radius:16px; padding:36px; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-field label { display:block; font-size:12px; font-weight:500; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
+  .form-field.full { grid-column:1/-1; }
+  .form-field input,.form-field select,.form-field textarea { width:100%; padding:11px 14px; border:1px solid rgba(0,0,0,0.12); border-radius:8px; font-size:14px; font-family:'DM Sans',sans-serif; color:var(--text); background:white; outline:none; transition:border-color 0.2s; }
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus { border-color:var(--blue-bright); }
+  .form-field textarea { min-height:100px; resize:vertical; }
+  .star-select { display:flex; gap:4px; margin-top:4px; }
+  .star-btn { font-size:24px; cursor:pointer; color:#ccc; background:none; border:none; padding:0; transition:color 0.15s; }
+  .star-btn.lit { color:var(--accent); }
+  .review-success { display:none; text-align:center; padding:32px; }
+  .review-success .big-icon { font-size:48px; margin-bottom:12px; }
+  .review-success h3 { font-size:20px; font-weight:500; color:var(--green); margin-bottom:6px; }
+  .review-success p { font-size:14px; color:var(--muted); }
+
+  footer { background:var(--blue-dark); border-top:1px solid rgba(255,255,255,0.08); padding:20px 48px; text-align:center; font-size:13px; color:rgba(255,255,255,0.35); }
+
+  @media(max-width:640px){
+    nav{padding:14px 16px;}
+    .nav-links a:not(.nav-cta):not(.nav-feedback){display:none;}
+    section,.feedback-hero,.reviews-section,.write-review-section,.mentorship-banner{padding:48px 20px;}
+    .doubt-body{padding:20px;}
+    .doubt-grid,.form-grid{grid-template-columns:1fr;}
+    footer{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">Bright<span>Path</span> Tuitions</div>
+  <div class="nav-links">
+    <a onclick="showPage('home');scrollTo(0,0)">Home</a>
+    <a onclick="showPage('home');delay(()=>goTo('subjects'))">Subjects</a>
+    <a onclick="showPage('home');delay(()=>goTo('doubt'))">Ask a Doubt</a>
+    <a onclick="showPage('feedback')" class="nav-feedback">Feedback</a>
+    <a onclick="showPage('home');delay(()=>goTo('contact'))" class="nav-cta">Enroll Now</a>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Admissions Open 2025–26</div>
+    <h1>Expert Tuition &<br><em>Mentorship</em> for<br>Class 6 to 12</h1>
+    <p>From building basics in middle school to cracking board exams — personalised attention, mentorship, and flexible doubt sessions, all under one roof.</p>
+    <div class="hero-btns">
+      <button class="btn-accent" onclick="goTo('contact')">Enroll Now</button>
+      <button class="btn-outline" onclick="goTo('doubt')">Ask a Free Doubt</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">95%</div><div class="stat-label">Board Pass Rate</div></div>
+      <div><div class="stat-num">7</div><div class="stat-label">Classes Covered</div></div>
+      <div><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">&lt;10</div><div class="stat-label">Students per Batch</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mentorship-banner">
+  <div class="left">
+    <div class="tag">✦ We Offer Mentorship</div>
+    <h2>More Than Just Tuition — We Build Futures</h2>
+    <p>Our mentors work closely with every student to set academic goals, manage study time, overcome exam anxiety, and choose the right stream after Class 10. You get a personal mentor, not just a teacher.</p>
+    <div class="mentorship-points">
+      <span class="m-point">📋 Personalised Study Plan</span>
+      <span class="m-point">🎯 Goal Setting Sessions</span>
+      <span class="m-point">😌 Exam Stress Support</span>
+      <span class="m-point">📚 Stream Guidance (Class 10)</span>
+      <span class="m-point">📞 Monthly Parent–Mentor Call</span>
+    </div>
+  </div>
+  <button class="btn-white" onclick="goTo('contact')">Talk to a Mentor</button>
+</div>
+
+<section style="background:var(--white)" id="subjects">
+  <div class="section-label">What We Teach</div>
+  <div class="section-title">Subjects for Class 6–12</div>
+  <div class="section-sub">Full coverage for CBSE, ICSE and Telangana State Board — taught concept-first, not rote-first.</div>
+  <div class="class-tabs">
+    <div class="class-tab active" onclick="filterTabs(this)">All Classes</div>
+    <div class="class-tab" onclick="filterTabs(this)">Class 6–8</div>
+    <div class="class-tab" onclick="filterTabs(this)">Class 9–10</div>
+    <div class="class-tab" onclick="filterTabs(this)">Class 11–12</div>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-card"><div class="subject-icon">📐</div><h3>Mathematics</h3><p>From basic arithmetic to calculus — strong fundamentals, problem-solving focus.</p><span class="subject-tag">Class 6–12</span></div>
+    <div class="subject-card"><div class="subject-icon">⚗️</div><h3>Science</h3><p>Physics, Chemistry and Biology with practical examples and board preparation.</p><span class="subject-tag">Class 6–10</span></div>
+    <div class="subject-card"><div class="subject-icon">📖</div><h3>English</h3><p>Grammar, writing and literature — build confidence in reading and expression.</p><span class="subject-tag">Class 6–12</span></div>
+    <div class="subject-card"><div class="subject-icon">🌍</div><h3>Social Science</h3><p>History, Geography, Civics and Economics simplified with maps and mnemonics.</p><span class="subject-tag">Class 6–10</span></div>
+    <div class="subject-card"><div class="subject-icon">🔭</div><h3>Physics</h3><p>Mechanics, electricity, optics — concept clarity with plenty of numericals.</p><span class="subject-tag">Class 11–12</span></div>
+    <div class="subject-card"><div class="subject-icon">🧪</div><h3>Chemistry</h3><p>Organic, inorganic and physical chemistry with systematic notes and charts.</p><span class="subject-tag">Class 11–12</span></div>
+    <div class="subject-card"><div class="subject-icon">🧬</div><h3>Biology</h3><p>Cell biology, genetics, ecology and physiology — great for NEET aspirants too.</p><span class="subject-tag">Class 11–12</span></div>
+    <div class="subject-card"><div class="subject-icon">💻</div><h3>Computer Science</h3><p>Python, data structures and networking — practical and exam-oriented.</p><span class="subject-tag">Class 9–12</span></div>
+    <div class="subject-card"><div class="subject-icon">📊</div><h3>Accountancy</h3><p>Financial statements, ledgers and balance sheets for commerce students.</p><span class="subject-tag">Class 11–12</span></div>
+    <div class="subject-card"><div class="subject-icon">🏦</div><h3>Economics</h3><p>Micro and macro economics with diagrams, real examples and analysis skills.</p><span class="subject-tag">Class 11–12</span></div>
+  </div>
+</section>
+
+<section class="doubt-section" id="doubt">
+  <div class="section-label">Flexible Learning</div>
+  <div class="section-title">Ask a Doubt — No Full Fees Required</div>
+  <div class="section-sub">Stuck on a specific topic or chapter? You don't need to enroll for full classes. Submit your doubt and our teacher will help — pay only for what you need.</div>
+  <div class="doubt-box">
+    <div class="doubt-header">
+      <div><h3>Submit Your Doubt</h3><p>Topic or chapter-specific help — available separately</p></div>
+      <div class="doubt-badge">No Full Fees Needed</div>
+    </div>
+    <div class="doubt-body">
+      <div class="doubt-info">
+        <div style="font-size:18px;flex-shrink:0;margin-top:1px;">💡</div>
+        <p><strong>How it works:</strong> Tell us your class, subject, and the specific topic or chapter you're struggling with. Our teacher responds within 24 hours via WhatsApp or call. You pay a small per-session fee — <strong>no monthly commitment, no enrollment required.</strong></p>
+      </div>
+      <div class="doubt-grid">
+        <div class="doubt-field"><label>Your Name</label><input type="text" placeholder="e.g. Riya Sharma" id="d-name"></div>
+        <div class="doubt-field"><label>Phone / WhatsApp</label><input type="text" placeholder="+91 XXXXX XXXXX" id="d-phone"></div>
+        <div class="doubt-field">
+          <label>Class</label>
+          <select id="d-class">
+            <option value="">Select class</option>
+            <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+            <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+          </select>
+        </div>
+        <div class="doubt-field">
+          <label>Subject</label>
+          <select id="d-subject">
+            <option value="">Select subject</option>
+            <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+            <option>Biology</option><option>English</option><option>Social Science</option>
+            <option>Computer Science</option><option>Accountancy</option><option>Economics</option>
+          </select>
+        </div>
+        <div class="doubt-field doubt-full"><label>Chapter / Topic Name</label><input type="text" placeholder="e.g. Quadratic Equations, Photosynthesis, Organic Reactions..." id="d-topic"></div>
+        <div class="doubt-field doubt-full"><label>Describe your doubt</label><textarea placeholder="What exactly are you confused about? More detail = better help..." id="d-desc"></textarea></div>
+      </div>
+      <button class="btn-submit" onclick="submitDoubt()">Submit Doubt — Get Help Within 24 Hours</button>
+      <div class="success-msg" id="doubtSuccess">✅ Doubt submitted! Our teacher will contact you on WhatsApp within 24 hours.</div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="section-label">Our Advantage</div>
+  <div class="section-title">Why Students Choose Us</div>
+  <div class="section-sub">Personal, consistent, and results-focused — every step of the way.</div>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-num">01</div><h3>Personal Mentorship</h3><p>Every student gets a dedicated mentor for goal setting, study planning and emotional support — not just academics.</p></div>
+    <div class="feature-card"><div class="feature-num">02</div><h3>Experienced Teachers</h3><p>10+ years of teaching with strong results across CBSE, ICSE and Telangana State Board.</p></div>
+    <div class="feature-card"><div class="feature-num">03</div><h3>Small Batches</h3><p>Max 10 students per batch — every student gets personal attention and no one is left behind.</p></div>
+    <div class="feature-card"><div class="feature-num">04</div><h3>Pay-per-Doubt</h3><p>Get help on specific topics without full enrollment. Perfect for targeted support before exams.</p></div>
+    <div class="feature-card"><div class="feature-num">05</div><h3>Regular Mock Tests</h3><p>Unit tests and full mock exams to track progress and reduce board exam anxiety.</p></div>
+    <div class="feature-card"><div class="feature-num">06</div><h3>Parent Updates</h3><p>Monthly progress reports and mentor calls keep families informed and involved at every stage.</p></div>
+  </div>
+</section>
+
+<section class="timings" id="timings">
+  <div class="section-label">Schedule</div>
+  <div class="section-title">Batch Timings</div>
+  <div class="section-sub">Multiple batches for Class 6–12. Choose what fits your school schedule.</div>
+  <div class="timings-wrap">
+    <table>
+      <thead><tr><th>Batch</th><th>Class</th><th>Days</th><th>Time</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Morning</strong></td><td>Class 6–8</td><td>Mon / Wed / Fri</td><td>7:00 AM – 8:30 AM</td><td><span class="pill">Regular</span></td></tr>
+        <tr><td><strong>Afternoon</strong></td><td>Class 9–10</td><td>Mon – Sat</td><td>4:00 PM – 5:30 PM</td><td><span class="pill">Regular</span></td></tr>
+        <tr><td><strong>Evening</strong></td><td>Class 11–12</td><td>Mon / Wed / Fri</td><td>6:00 PM – 8:00 PM</td><td><span class="pill">Regular</span></td></tr>
+        <tr><td><strong>Weekend Board Prep</strong></td><td>Class 10 & 12</td><td>Sat & Sun</td><td>9:00 AM – 12:00 PM</td><td><span class="pill pill-board">Board Prep</span></td></tr>
+        <tr><td><strong>Mentorship Session</strong></td><td>Class 8–12</td><td>Every Saturday</td><td>5:00 PM – 6:00 PM</td><td><span class="pill pill-mentor">Mentorship</span></td></tr>
+        <tr><td><strong>Doubt Session</strong></td><td>All Classes</td><td>On Request</td><td>Flexible</td><td><span class="pill pill-board">Pay-per-session</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <div class="section-title">Enroll or Ask Us Anything</div>
+  <div class="section-sub">Admissions open for 2025–26. Limited seats per batch — reserve your spot today.</div>
+  <div class="contact-cards">
+    <div class="contact-card"><div class="icon">📞</div><div class="label">Call Us</div><div class="value">+91 98765 43210</div></div>
+    <div class="contact-card"><div class="icon">💬</div><div class="label">WhatsApp</div><div class="value">+91 98765 43210</div></div>
+    <div class="contact-card"><div class="icon">✉️</div><div class="label">Email (Personal)</div><div class="value">shwetatwr540@gmail.com</div></div>
+    <div class="contact-card"><div class="icon">📧</div><div class="label">Email (Official)</div><div class="value">brightpath970@gmail.com</div></div>
+    <div class="contact-card"><div class="icon">📍</div><div class="label">Location</div><div class="value">Hyderabad, Telangana</div></div>
+    <div class="contact-card"><div class="icon">🕐</div><div class="label">Office Hours</div><div class="value">Mon–Sat, 9 AM – 7 PM</div></div>
+  </div>
+</section>
+
+</div><!-- end home -->
+
+<!-- ===== FEEDBACK PAGE ===== -->
+<div id="page-feedback" class="page">
+
+  <div class="feedback-hero">
+    <h1>Student Feedback & Reviews</h1>
+    <p>Honest words from our students and parents across Class 6 to 12.</p>
+    <div class="feedback-stats">
+      <div><div class="fs-num">4.9★</div><div class="fs-label">Average Rating</div></div>
+      <div><div class="fs-num">200+</div><div class="fs-label">Students Taught</div></div>
+      <div><div class="fs-num">98%</div><div class="fs-label">Would Recommend</div></div>
+    </div>
+  </div>
+
+  <section class="reviews-section">
+    <div class="section-label">What Students Say</div>
+    <div class="section-title">Real Feedback from Real Students</div>
+    <div class="section-sub" style="margin-bottom:36px;">Reviews from students across different classes, subjects and programs.</div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av1">AR</div><div class="reviewer-info"><h4>Aarav Reddy</h4><p>Class 10 · CBSE · Hyderabad</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"I was completely lost in Quadratic Equations. The pay-per-session option was perfect — one focused doubt session and I finally understood the whole chapter. Scored 92 in my board Maths!"</p>
+        <span class="review-tag tag-doubt">Pay-per-doubt Session</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av2">PS</div><div class="reviewer-info"><h4>Priya Sharma</h4><p>Class 12 · CBSE · Secunderabad</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The mentorship program is genuinely different. My mentor helped me decide between PCM and PCB, made a study schedule, and checked in every week. I feel so much more confident about my future."</p>
+        <span class="review-tag tag-mentor">Mentorship Program</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av3">RK</div><div class="reviewer-info"><h4>Rohit Kumar</h4><p>Class 9 · Telangana State Board</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Physics used to be my weakest subject. After joining the evening batch, the teacher explained everything with real-life examples. Weekly doubt sessions helped me clear every confusion on the spot."</p>
+        <span class="review-tag tag-science">Physics</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av4">MS</div><div class="reviewer-info"><h4>Meera Sinha (Parent)</h4><p>Class 7 · ICSE · Hyderabad</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"My daughter struggled with fractions and algebra. Just two doubt sessions on those specific chapters and she came home excited about Maths for the first time. The teacher is incredibly patient."</p>
+        <span class="review-tag tag-math">Mathematics</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av5">KV</div><div class="reviewer-info"><h4>Karan Varma</h4><p>Class 11 · CBSE · Kukatpally</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Organic Chemistry was a nightmare. I booked 3 doubt sessions just for reaction mechanisms — my teacher gave me a simple framework for any reaction. Cleared my unit test with 88/100 right after."</p>
+        <span class="review-tag tag-science">Chemistry</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av6">ND</div><div class="reviewer-info"><h4>Nandini Desai</h4><p>Class 8 · CBSE · Banjara Hills</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Small batch size makes such a difference. In school I was scared to ask questions. Here I ask everything freely. My English writing has improved dramatically in just three months."</p>
+        <span class="review-tag tag-english">English</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av1">SB</div><div class="reviewer-info"><h4>Sneha Bajaj</h4><p>Class 12 · CBSE · Madhapur</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"I used the pay-per-session option just for Integrals and Probability before boards. Saved so much time and money compared to full enrollment. Got 89 in Maths!"</p>
+        <span class="review-tag tag-doubt">Pay-per-doubt Session</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av2">TM</div><div class="reviewer-info"><h4>Tarun Mahesh (Parent)</h4><p>Class 6–8 · Telangana Board</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"My son joined in Class 6 and is now in Class 8 — still here. Teachers actually remember where each child left off. Monthly parent updates are very reassuring."</p>
+        <span class="review-tag tag-overall">Overall Experience</span>
+      </div>
+      <div class="review-card">
+        <div class="reviewer"><div class="avatar av3">LP</div><div class="reviewer-info"><h4>Lakshmi Pillai</h4><p>Class 10 · ICSE · Jubilee Hills</p></div></div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The board mock test series is excellent — it mirrors the real paper pattern and the detailed feedback told me exactly where I was losing marks. Scored 94% in my boards!"</p>
+        <span class="review-tag tag-overall">Board Prep</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="write-review-section">
+    <div class="section-label">Share Your Experience</div>
+    <div class="section-title">Write a Review</div>
+    <div class="section-sub">Help other students find the right support by sharing your honest experience.</div>
+    <div class="review-form-wrap">
+      <div id="reviewFormInner">
+        <div class="form-grid">
+          <div class="form-field"><label>Your Name</label><input type="text" placeholder="e.g. Arjun Patel" id="r-name"></div>
+          <div class="form-field"><label>Class & Board</label><input type="text" placeholder="e.g. Class 10, CBSE" id="r-class"></div>
+          <div class="form-field full">
+            <label>Subject / Program</label>
+            <select id="r-subject">
+              <option value="">Select what you are reviewing</option>
+              <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
+              <option>Biology</option><option>English</option><option>Social Science</option>
+              <option>Computer Science</option><option>Mentorship Program</option>
+              <option>Pay-per-doubt Session</option><option>Overall Experience</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Your Rating</label>
+            <div class="star-select">
+              <button class="star-btn" onclick="setStars(1)">★</button>
+              <button class="star-btn" onclick="setStars(2)">★</button>
+              <button class="star-btn" onclick="setStars(3)">★</button>
+              <button class="star-btn" onclick="setStars(4)">★</button>
+              <button class="star-btn" onclick="setStars(5)">★</button>
+            </div>
+          </div>
+          <div class="form-field full"><label>Your Review</label><textarea placeholder="Tell us about your experience — what helped you most, what changed for you..." id="r-text"></textarea></div>
+        </div>
+        <button class="btn-submit" style="margin-top:20px;" onclick="submitReview()">Submit Review</button>
+      </div>
+      <div class="review-success" id="reviewSuccess">
+        <div class="big-icon">🎉</div>
+        <h3>Thank you for your review!</h3>
+        <p>Your feedback helps other students find the right support. We truly appreciate it.</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end feedback -->
+
+<footer>
+  © 2025 BrightPath Tuitions, Hyderabad · shwetatwr540@gmail.com · brightpath970@gmail.com
+</footer>
+
+<script>
+  let selectedStars = 0;
+  function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');window.scrollTo(0,0);}
+  function goTo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+  function delay(fn){setTimeout(fn,120);}
+  function filterTabs(tab){document.querySelectorAll('.class-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');}
+  function setStars(n){selectedStars=n;document.querySelectorAll('.star-btn').forEach((b,i)=>b.classList.toggle('lit',i<n));}
+  function submitDoubt(){
+    const name=document.getElementById('d-name').value.trim();
+    const phone=document.getElementById('d-phone').value.trim();
+    const cls=document.getElementById('d-class').value;
+    const sub=document.getElementById('d-subject').value;
+    const topic=document.getElementById('d-topic').value.trim();
+    if(!name||!phone||!cls||!sub||!topic){alert('Please fill in all required fields.');return;}
+    document.getElementById('doubtSuccess').style.display='block';
+    document.getElementById('doubtSuccess').scrollIntoView({behavior:'smooth'});
+  }
+  function submitReview(){
+    const name=document.getElementById('r-name').value.trim();
+    const text=document.getElementById('r-text').value.trim();
+    if(!name||!text||selectedStars===0){alert('Please fill in your name, a rating, and your review.');return;}
+    document.getElementById('reviewFormInner').style.display='none';
+    document.getElementById('reviewSuccess').style.display='block';
+  }
+</script>
+</body>
+</html>
